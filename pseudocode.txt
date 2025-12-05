@@ -1,0 +1,64 @@
+START Program
+
+    CONSTANT MIN_CHAR = 32 (' ')
+    CONSTANT MAX_CHAR = 126 ('~')
+    CONSTANT RANGE = 95
+
+    FUNCTION main
+        PRINT "Welcome to the Cypher Tool!"
+        
+        LOOP forever:
+            PRINT "Select operation: 1. Encrypt, 2. Decrypt"
+            prompt_operation = GET Valid Integer
+            
+            PRINT "Select cypher: 1. ROT13, 2. Atbash, 3. Caesar"
+            prompt_cypher = GET Valid Integer
+            
+            PRINT "Enter the message:"
+            prompt_message = GET Valid String
+            
+            IF operation is Encrypt:
+                CASE cypher:
+                    1 -> result = call encryptRot13(message)
+                    2 -> result = call encryptAtbash(message)
+                    3 -> result = call encryptCaesar(message)
+            ELSE (Decrypt):
+                CASE cypher:
+                    1 -> result = call decryptRot13(message)
+                    2 -> result = call decryptAtbash(message)
+                    3 -> result = call decryptCaesar(message)
+            
+            PRINT Result
+            
+            CHECK exit condition
+        END LOOP
+    END FUNCTION
+
+    FUNCTION shiftAscii(string, shift):
+        FOR each character C in string:
+            IF C is between MIN_CHAR and MAX_CHAR:
+                offset = C - MIN_CHAR
+                newOffset = (offset + shift) MOD RANGE
+                IF newOffset < 0: newOffset = newOffset + RANGE
+                NewC = MIN_CHAR + newOffset
+            ELSE:
+                NewC = C (Keep unprintable chars as is)
+        RETURN transformed string
+    END FUNCTION
+
+    FUNCTION encryptRot13(string):
+        RETURN shiftAscii(string, 13)
+
+    FUNCTION decryptRot13(string):
+        RETURN shiftAscii(string, -13)
+
+    FUNCTION encryptAtbash(string):
+        FOR each character C in string:
+            IF C is between MIN_CHAR and MAX_CHAR:
+                NewC = MAX_CHAR - (C - MIN_CHAR)
+            ELSE:
+                NewC = C
+        RETURN transformed string
+    END FUNCTION
+
+END Program
